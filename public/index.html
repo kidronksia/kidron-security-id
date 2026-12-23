@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KIDRON SECURITY ID</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="lock">
+  <form id="pinForm" class="panel" autocomplete="off">
+    <img src="assets/logo.png" alt="" width="110" height="110">
+    <h1>KIDRON SECURITY ID</h1>
+    <label for="pin">Type or tap your 6-digit PIN</label>
+    <div class="dots">
+      <input id="pin" type="password" inputmode="numeric" maxlength="6" autofocus aria-describedby="pinError">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <p id="pinError" role="alert"></p>
+    <div id="keypad">
+      <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+      <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+      <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+      <button type="button" data-key="clear">Clear</button><button type="button">0</button><button type="button" data-key="back" aria-label="Delete last digit">⌫</button>
+    </div>
+    <p id="tries" class="hint"></p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <img src="assets/logo.png" alt="" width="56" height="56">
+    <h1>KIDRON SECURITY ID</h1>
+    <button id="lockBtn" class="ghost">Lock</button>
+  </header>
+
+  <nav class="toolbar panel">
+    <button id="addBtn" class="primary">+ Add guard</button>
+    <button id="importBtn">Import Excel</button>
+    <button id="exportBtn">Export Excel</button>
+    <span id="count"></span>
+  </nav>
+  <p id="message" role="status"></p>
+
+  <div class="columns">
+    <section class="panel">
+      <h2>1. Security guards</h2>
+      <ol id="list"></ol>
+      <form id="form" autocomplete="off"></form>
+    </section>
+
+    <aside>
+      <section class="panel">
+        <h2>2. Preview</h2>
+        <div id="preview"></div>
+      </section>
+
+      <section class="panel">
+        <h2>3. Print</h2>
+        <div class="row">
+          <label>File type
+            <select id="format"><option value="docx">DOC (Word)</option><option value="pdf">PDF</option></select>
+          </label>
+          <label>Paper size <select id="paper"></select></label>
+        </div>
+        <button id="downloadBtn" class="primary big">Download IDs</button>
+        <p class="hint">Print at <b>Actual size</b>, double-sided, <b>flip on short edge</b>.</p>
+      </section>
+
+      <details class="panel">
+        <summary>Settings</summary>
+        <label>Default valid until <input id="valid" type="date" value="2027-12-31"></label>
+        <label>HR Officer <input id="hrName" value="TRINITY B. HABAN"></label>
+        <label>General Manager <input id="gmName" value="LINA M. MUNAR"></label>
+        <label>Lost card fee (PHP) <input id="fee" value="1,000"></label>
+        <p class="hint">Signatures belong to the two names above. Settings reset when the page reloads.</p>
+      </details>
+    </aside>
+  </div>
+</div>
+
+<dialog id="importDialog">
+  <h2>Import from Excel</h2>
+  <p>Row 1 must have these headings. Each row below is one guard (maximum 20).</p>
+  <div class="scroll"><table id="guide"><tr><th>Column</th><th>Required</th><th>What to type</th></tr></table></div>
+  <p class="hint">Importing replaces the list on screen.</p>
+  <div class="actions">
+    <button id="templateBtn">Download template</button>
+    <button id="chooseBtn" class="primary">Choose Excel file</button>
+    <button id="cancelBtn" class="ghost">Cancel</button>
+  </div>
+</dialog>
+
+<input id="excelFile" type="file" accept=".xlsx" hidden>
+<input id="oneSignature" type="file" accept="image/png,image/jpeg" hidden>
+<input id="onePhoto" type="file" accept="image/png,image/jpeg" hidden>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/exceljs.min.js"></script>
+<script src="vendor/JsBarcode.all.min.js"></script>
+<script src="card.js"></script>
+<script src="print.js"></script>
+<script src="excel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

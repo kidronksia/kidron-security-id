@@ -1,0 +1,98 @@
+@font-face { font-family: Anton; src: url(assets/anton.woff2); }
+@font-face { font-family: Anton; src: url(assets/anton-ext.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20AD-20C0; }
+@font-face { font-family: ArchivoBlack; src: url(assets/black.woff2); }
+@font-face { font-family: ArchivoBlack; src: url(assets/black-ext.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20AD-20C0; }
+@font-face { font-family: Arimo; src: url(assets/arimo400.woff2); }
+@font-face { font-family: Arimo; src: url(assets/arimo400-ext.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20AD-20C0; }
+@font-face { font-family: Arimo; font-weight: bold; src: url(assets/arimo700.woff2); }
+@font-face { font-family: Arimo; font-weight: bold; src: url(assets/arimo700-ext.woff2); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20AD-20C0; }
+
+:root { --dark:#1F5C3D; --mid:#2F7D52; --light:#A9DCB5; --line:#d5e8da; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 18px/1.45 Arimo, Arial, sans-serif; color: #173324; background: linear-gradient(160deg,#eef9f1,#e3f1f7) fixed; }
+h1, h2 { font-family: ArchivoBlack, Arial, sans-serif; color: var(--dark); margin: 0; }
+h1 { font-size: 26px; } h2 { font-size: 22px; margin-bottom: 14px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 8px 24px rgba(31,92,61,.08); }
+button, input, select { font: inherit; border-radius: 12px; min-height: 52px; }
+button { border: 2px solid var(--mid); background: #fff; color: var(--dark); font-weight: bold; padding: 8px 20px; cursor: pointer; }
+button:hover { background: #eaf7ee; }
+button:disabled { opacity: .5; cursor: wait; }
+button.primary { background: var(--dark); border-color: var(--dark); color: #fff; }
+button.primary:hover { background: var(--mid); }
+button.ghost { border-color: var(--line); }
+button.big { width: 100%; font-size: 22px; min-height: 64px; margin-top: 14px; }
+button.danger { border-color: #b42318; color: #b42318; }
+input, select { width: 100%; border: 2px solid var(--line); padding: 8px 14px; background: #fff; color: inherit; }
+:focus-visible { outline: 3px solid #4aa8d8; outline-offset: 2px; }
+label { display: block; font-weight: bold; margin-bottom: 12px; }
+.error { color: #b42318; font-weight: bold; min-height: 1.4em; margin: 0; }
+.hint { color: #55705f; font-size: 16px; margin: 10px 0 0; }
+
+#lock { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+#pinForm { width: min(400px, 100%); text-align: center; display: grid; gap: 12px; justify-items: center; padding: 28px; border-top: 8px solid var(--dark); }
+#pinForm label { margin: 0; }
+.dots { position: relative; display: flex; gap: 16px; padding: 14px 20px; border-radius: 16px; }
+.dots i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--mid); transition: background .15s, transform .15s; }
+.dots i.on { background: var(--dark); border-color: var(--dark); transform: scale(1.15); }
+.dots input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.dots:focus-within { outline: 3px solid #4aa8d8; }
+#pinError { color: #b42318; font-weight: bold; margin: 0; min-height: 1.45em; }
+#keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 300px; }
+#keypad button { min-height: 68px; font-size: 28px; border: 1px solid var(--line); border-radius: 18px; background: #f4fbf6; }
+#keypad button:hover:enabled { background: var(--light); }
+#keypad button:active:enabled { transform: scale(.95); }
+#keypad button[data-key] { font-size: 19px; background: #fff; }
+#keypad button:disabled { cursor: not-allowed; opacity: .35; }
+#tries { margin: 4px 0 0; min-height: 1.45em; }
+.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+
+#app { max-width: 1280px; margin: 0 auto; padding: 16px; }
+header { display: flex; align-items: center; gap: 14px; padding: 4px 4px 16px; }
+header h1 { flex: 1; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; }
+#count { margin-left: auto; font-weight: bold; color: var(--mid); }
+#message { min-height: 1.5em; font-weight: bold; margin: 10px 4px; color: var(--dark); white-space: pre-line; }
+#message.error { color: #b42318; }
+.columns { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; align-items: start; }
+aside { display: grid; gap: 16px; }
+#list { list-style: none; margin: 0 0 16px; padding: 0; max-height: 300px; overflow: auto; }
+#list button { width: 100%; text-align: left; margin-bottom: 8px; border-color: var(--line); display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+#list button[aria-current="true"] { border-color: var(--dark); background: #e4f4e8; }
+#list small { color: #8a5a00; font-weight: normal; }
+#form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; border-top: 2px solid var(--line); padding-top: 16px; }
+#form .wide { grid-column: 1 / -1; }
+label small { display: block; color: var(--mid); font-size: 16px; margin-top: 4px; }
+.uploads { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0 12px; }
+button.upload { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 140px; border-style: dashed; }
+.upload canvas { max-width: 100%; }
+#form button.wide { margin-top: 4px; }
+#preview { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#preview canvas { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+summary { font-weight: bold; font-size: 20px; cursor: pointer; }
+details label { margin-top: 12px; }
+dialog { border: 0; border-radius: 18px; padding: 24px; width: min(760px, 94vw); }
+dialog::backdrop { background: rgba(10,40,25,.55); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+th { background: #e4f4e8; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+@media (max-width: 860px) {
+  .columns { grid-template-columns: 1fr; }
+  #form, .row { grid-template-columns: 1fr; }
+}
+
+/* Short windows: keep the whole PIN screen visible */
+@media (max-height: 850px) {
+  #lock { padding: 8px; }
+  #pinForm { gap: 6px; padding: 14px 24px; }
+  #pinForm img { width: 64px; height: 64px; }
+  .dots { padding: 10px 18px; }
+  #keypad { gap: 8px; }
+  #keypad button { min-height: 50px; font-size: 24px; }
+}

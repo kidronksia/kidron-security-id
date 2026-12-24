@@ -124,7 +124,9 @@ function drawBack(x, g, s, preview) {
     x.setLineDash([14, 10]); rounded(x, 330, 775, 540, 76, 14); x.strokeStyle = '#8AA093'; x.lineWidth = 3; x.stroke(); x.setLineDash([]);
     line(x, 'SIGNATURE: PNG or JPG', 600, 813, 36, { weight: 'bold', color: '#55705F', width: 500 });
   }
-  signer(312, 1014, s.hrName, 'HR OFFICER', s.hrSig, 300, 160, 560);
+  signer(312, 1014, s.hrName, 'HR OFFICER', null, 0, 0, 560);
+  // Trinity's signature is centred, only touching the top of her name so it stays readable.
+  if (s.hrSig) { const k = Math.min(140 / s.hrSig.width, 100 / s.hrSig.height), w = s.hrSig.width * k, h = s.hrSig.height * k; x.drawImage(s.hrSig, 312 - w / 2, 1034 - h, w, h); }
   signer(888, 1014, s.gmName, 'GENERAL MANAGER', s.gmSig, 300, 145, 560);
   x.drawImage(ASSETS.logo, 90, 1100, 200, 200);
   codes(x, 340, 1110, makeBarcode(g.id));
